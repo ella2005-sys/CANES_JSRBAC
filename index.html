@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - RBAC Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="card">
+      <h1>Welcome Back</h1>
+      <p class="subtitle">Sign in to access your role dashboard</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Enter username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn">Sign In</button>
+      </form>
+
+      <p id="error" class="error-msg"></p>
+
+      <div class="demo-box">
+        <p>Test Accounts (Password: 123)</p>
+        <ul>
+          <li><strong>admin</strong></li>
+          <li><strong>staff</strong></li>
+          <li><strong>user</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    // If already logged in, redirect automatically to their dashboard
+    redirectIfAuthenticated();
+
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+
+      const success = login(username, password);
+      if (!success) {
+        document.getElementById("error").textContent = "Invalid username or password.";
+      }
+    });
+  </script>
+</body>
+</html>

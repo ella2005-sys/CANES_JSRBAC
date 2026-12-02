@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Dashboard</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <span class="brand">RBAC Portal</span>
+    <button id="logout" type="button" class="btn btn-logout">Logout</button>
+  </nav>
+
+  <main class="dashboard-container">
+    <div class="welcome-card">
+      <span class="badge badge-staff">Role: staff</span>
+      <h1>Welcome to the Staff Dashboard</h1>
+      <p>You have staff-level access to manage daily operations, records, and customer requests.</p>
+    </div>
+  </main>
+
+  <script src="../js/auth.js"></script>
+  <script>
+    requireRole("staff");
+    document.getElementById("logout").addEventListener("click", logout);
+  </script>
+</body>
+</html>
